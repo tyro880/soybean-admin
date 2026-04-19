@@ -2,6 +2,25 @@ import type { RouteMeta } from 'vue-router';
 import ElegantVueRouter from '@elegant-router/vue/vite';
 import type { RouteKey } from '@elegant-router/types';
 
+interface RouteMetaConfig {
+  icon?: string;
+  order?: number;
+  constant?: boolean;
+  hideInMenu?: boolean;
+  keepAlive?: boolean;
+}
+
+const routeMetaConfigs: Partial<Record<RouteKey, RouteMetaConfig>> = {
+  home: {
+    icon: 'mdi:monitor-dashboard',
+    order: 1
+  },
+  notification: {
+    icon: 'mdi:bell-ring',
+    order: 2
+  }
+};
+
 export function setupElegantRouter() {
   return ElegantVueRouter({
     layouts: {
@@ -33,6 +52,11 @@ export function setupElegantRouter() {
 
       if (constantRoutes.includes(key)) {
         meta.constant = true;
+      }
+
+      const config = routeMetaConfigs[key];
+      if (config) {
+        Object.assign(meta, config);
       }
 
       return meta;
